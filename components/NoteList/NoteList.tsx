@@ -30,7 +30,14 @@ export default function NoteList({ notes }: NoteListProps) {
             <Link href={`/notes/${note.id}`} className={css.link}>
               View details
             </Link>
-            <button className={css.button} onClick={() => deleteMutation.mutate(note.id)}>
+            <button
+              className={css.button}
+              onClick={() => {
+                if (window.confirm('Are you sure you want to delete this note?')) {
+                  deleteMutation.mutate(note.id);
+                }
+              }}
+            >
               Delete
             </button>
           </div>
